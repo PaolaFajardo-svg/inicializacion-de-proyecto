@@ -1,0 +1,15 @@
+import { InMemoryUserRepository } from './repositories/in-memory-user.repository';
+import { InMemoryRoomRepository } from './repositories/in-memory-enviorment.repository';
+import { InMemoryEquipmentRepository } from './repositories/in-memory-equipment.repository';
+import { InMemoryLoanRepository } from './repositories/in-memory-loan.repository';
+import { InMemoryIncidentRepository } from './repositories/in-memory-incident.repository';
+import { LoanService } from './services/loan.service';
+
+// Los repositorios se crean una sola vez y se comparten entre servicios.
+const userRepository = new InMemoryUserRepository();
+const roomRepository = new InMemoryRoomRepository();
+const equipmentRepository = new InMemoryEquipmentRepository();
+const loanRepository = new InMemoryLoanRepository();
+const incidentRepository = new InMemoryIncidentRepository();
+
+export const loanService = new LoanService(loanRepository);
