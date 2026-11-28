@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { globalErrorHandler } from '../src/middlewares/errorHandler.middleware';
+import { DomainError } from '../src/errors/domain.error';
 import { mockReq, runChain } from './helpers';
 
 const quiet = <T>(fn: () => Promise<T>) => async () => {
@@ -33,4 +34,12 @@ test('Manejador global · si ya se enviaron headers delega con next(err)', () =>
   const boom = new Error('x');
   globalErrorHandler(boom, mockReq() as any, res, (e?: unknown) => { delegated = e; });
   assert.equal(delegated, boom);
+});
+
+test('Manejador global · DomainError se traduce a 400 / 404 / 409 con su code', async () => {
+  for (const [code, status] of [['VALIDATION_ERROR', 400], ['NOT_FOUND', 404], ['CONFLICT', 409]] as const) {
+    const { res } = await runChain([(_q, _r, next) => next(new DomainError(code, 'mensaje'))], mockReq(), globalErrorHandler);
+    assert.equal(res.statusCode, status);
+    assert.deepEqual(res.body, { success: false, code, error: 'mensaje' });
+  }
 });
