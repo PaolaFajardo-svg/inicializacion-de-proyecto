@@ -4,6 +4,7 @@ import { InMemoryEquipmentRepository } from './repositories/in-memory-equipment.
 import { InMemoryLoanRepository } from './repositories/in-memory-loan.repository';
 import { InMemoryIncidentRepository } from './repositories/in-memory-incident.repository';
 import { UserService } from './services/user.service';
+import { RoomService } from './services/enviorment.service';
 import { LoanService } from './services/loan.service';
 
 // Los repositorios se crean una sola vez y se comparten entre servicios.
@@ -14,4 +15,5 @@ const loanRepository = new InMemoryLoanRepository();
 const incidentRepository = new InMemoryIncidentRepository();
 
 export const userService = new UserService(userRepository);
+export const roomService = new RoomService(roomRepository, equipmentRepository);
 export const loanService = new LoanService(loanRepository);

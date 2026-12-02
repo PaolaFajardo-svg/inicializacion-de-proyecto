@@ -1,35 +1,38 @@
 import { Request, Response } from 'express';
+import { roomService } from '../container';
+import { ICreateRoomDTO, IUpdateRoomDTO, RoomStatus } from '../dtos/enviorment.dto';
+import { queryText } from '../middlewares/validation.utils';
 
 export class RoomController {
-  public static createRoom = (_req: Request, res: Response): void => {
-    // TODO: llamar al servicio con req.body y responder 201 con el ambiente creado.
-    res.status(501).json({
-      success: false,
-      message: 'La creación de ambientes todavía no está implementada.'
-    });
+  public static createRoom = async (
+    req: Request<Record<string, string>, unknown, ICreateRoomDTO>,
+    res: Response
+  ): Promise<void> => {
+    const room = await roomService.createRoom(req.body);
+    res.status(201).json({ success: true, data: room });
   };
 
-  public static getRoomsByFilter = (_req: Request, res: Response): void => {
-    // TODO: tomar los filtros de req.query y responder con los ambientes.
-    res.status(501).json({
-      success: false,
-      message: 'El listado de ambientes todavía no está implementado.'
-    });
+  public static getRoomsByFilter = async (req: Request, res: Response): Promise<void> => {
+    const estado = queryText(req.query.estado) as RoomStatus | undefined;
+    const bloque = queryText(req.query.bloque);
+
+    const rooms = await roomService.getRooms({ estado, bloque });
+    res.status(200).json({ success: true, data: rooms });
   };
 
-  public static getRoomById = (_req: Request, res: Response): void => {
-    // TODO: pasar req.params.id a la consulta y responder con el ambiente.
-    res.status(501).json({
-      success: false,
-      message: 'La consulta de un ambiente todavía no está implementada.'
-    });
+  public static getRoomById = async (
+    req: Request<{ id: string }>,
+    res: Response
+  ): Promise<void> => {
+    const room = await roomService.getRoomDetail(req.params.id);
+    res.status(200).json({ success: true, data: room });
   };
 
-  public static updateRoom = (_req: Request, res: Response): void => {
-    // TODO: aplicar los cambios de req.body al ambiente de req.params.id.
-    res.status(501).json({
-      success: false,
-      message: 'La actualización de ambientes todavía no está implementada.'
-    });
+  public static updateRoom = async (
+    req: Request<{ id: string }, unknown, IUpdateRoomDTO>,
+    res: Response
+  ): Promise<void> => {
+    const room = await roomService.updateRoom(req.params.id, req.body);
+    res.status(200).json({ success: true, data: room });
   };
 }
