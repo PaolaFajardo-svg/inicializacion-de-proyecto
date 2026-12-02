@@ -1,3 +1,4 @@
+import './env.memory';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DashboardController } from '../src/controllers/dashboard.controller';

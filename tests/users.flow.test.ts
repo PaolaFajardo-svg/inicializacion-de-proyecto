@@ -1,3 +1,4 @@
+import './env.memory';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { UserController } from '../src/controllers/users.controller';
