@@ -3,6 +3,7 @@ import { InMemoryRoomRepository } from './repositories/in-memory-enviorment.repo
 import { InMemoryEquipmentRepository } from './repositories/in-memory-equipment.repository';
 import { InMemoryLoanRepository } from './repositories/in-memory-loan.repository';
 import { InMemoryIncidentRepository } from './repositories/in-memory-incident.repository';
+import { UserService } from './services/user.service';
 import { LoanService } from './services/loan.service';
 
 // Los repositorios se crean una sola vez y se comparten entre servicios.
@@ -12,4 +13,5 @@ const equipmentRepository = new InMemoryEquipmentRepository();
 const loanRepository = new InMemoryLoanRepository();
 const incidentRepository = new InMemoryIncidentRepository();
 
+export const userService = new UserService(userRepository);
 export const loanService = new LoanService(loanRepository);
