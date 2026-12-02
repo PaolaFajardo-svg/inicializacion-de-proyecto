@@ -1,35 +1,44 @@
 import { Request, Response } from 'express';
+import { incidentService } from '../container';
+import {
+  ICreateIncidentDTO,
+  IncidentPriority,
+  IncidentStatus,
+  IUpdateIncidentStatusDTO
+} from '../dtos/incident.dto';
+import { queryText } from '../middlewares/validation.utils';
 
 export class IncidentController {
-  public static createIncident = (_req: Request, res: Response): void => {
-    // TODO: llamar al servicio con req.body y responder 201 con la novedad creada.
-    res.status(501).json({
-      success: false,
-      message: 'El registro de novedades todavía no está implementado.'
-    });
+  public static createIncident = async (
+    req: Request<Record<string, string>, unknown, ICreateIncidentDTO>,
+    res: Response
+  ): Promise<void> => {
+    const incident = await incidentService.createIncident(req.body);
+    res.status(201).json({ success: true, data: incident });
   };
 
-  public static getIncidentHistory = (_req: Request, res: Response): void => {
-    // TODO: tomar los filtros de req.query y responder con el historial.
-    res.status(501).json({
-      success: false,
-      message: 'El historial de novedades todavía no está implementado.'
+  public static getIncidentHistory = async (req: Request, res: Response): Promise<void> => {
+    const incidents = await incidentService.getIncidents({
+      estado: queryText(req.query.estado) as IncidentStatus | undefined,
+      prioridad: queryText(req.query.prioridad) as IncidentPriority | undefined,
+      equipmentId: queryText(req.query.equipmentId)
     });
+    res.status(200).json({ success: true, data: incidents });
   };
 
-  public static getIncidentById = (_req: Request, res: Response): void => {
-    // TODO: pasar req.params.id a la consulta y responder con la novedad.
-    res.status(501).json({
-      success: false,
-      message: 'La consulta de una novedad todavía no está implementada.'
-    });
+  public static getIncidentById = async (
+    req: Request<{ id: string }>,
+    res: Response
+  ): Promise<void> => {
+    const incident = await incidentService.getIncidentDetail(Number(req.params.id));
+    res.status(200).json({ success: true, data: incident });
   };
 
-  public static updateIncidentStatus = (_req: Request, res: Response): void => {
-    // TODO: cambiar el estado de la novedad de req.params.id según req.body.
-    res.status(501).json({
-      success: false,
-      message: 'La actualización de novedades todavía no está implementada.'
-    });
+  public static updateIncidentStatus = async (
+    req: Request<{ id: string }, unknown, IUpdateIncidentStatusDTO>,
+    res: Response
+  ): Promise<void> => {
+    const incident = await incidentService.updateIncidentStatus(Number(req.params.id), req.body);
+    res.status(200).json({ success: true, data: incident });
   };
 }
