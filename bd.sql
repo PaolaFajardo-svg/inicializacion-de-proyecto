@@ -47,7 +47,14 @@ CREATE TABLE incidents (
   prioridad VARCHAR(10) NOT NULL CHECK (prioridad IN ('BAJA', 'MEDIA', 'ALTA')),
   estado VARCHAR(16) NOT NULL DEFAULT 'PENDIENTE'
     CHECK (estado IN ('PENDIENTE', 'EN_PROCESO', 'RESUELTA')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  -- Ampliación sobre la guía: quién y cuándo resolvió (regla del servicio de novedades).
+  resolved_at TIMESTAMPTZ,
+  resolved_by UUID REFERENCES users(id) ON DELETE RESTRICT,
+  CHECK (
+    (estado = 'RESUELTA' AND resolved_at IS NOT NULL AND resolved_by IS NOT NULL)
+    OR (estado <> 'RESUELTA' AND resolved_at IS NULL AND resolved_by IS NULL)
+  )
 );
 CREATE INDEX idx_equipment_room ON equipment(room_id);
 CREATE INDEX idx_loans_room_created ON loans(room_id, created_at DESC);
