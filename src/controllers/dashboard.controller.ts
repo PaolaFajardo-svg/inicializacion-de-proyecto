@@ -1,27 +1,22 @@
 import { Request, Response } from 'express';
+import { dashboardService } from '../container';
 
 export class DashboardController {
-  public static getSummary = (_req: Request, res: Response): void => {
-    // TODO: calcular y responder el resumen consolidado.
-    res.status(501).json({
-      success: false,
-      message: 'El resumen del panel todavía no está implementado.'
-    });
+  public static getSummary = async (_req: Request, res: Response): Promise<void> => {
+    const summary = await dashboardService.getSummary();
+    res.status(200).json({ success: true, data: summary });
   };
 
-  public static getRoomDashboard = (_req: Request, res: Response): void => {
-    // TODO: calcular el panel del ambiente de req.params.id.
-    res.status(501).json({
-      success: false,
-      message: 'El panel por ambiente todavía no está implementado.'
-    });
+  public static getRoomDashboard = async (
+    req: Request<{ id: string }>,
+    res: Response
+  ): Promise<void> => {
+    const data = await dashboardService.getRoomDashboard(req.params.id);
+    res.status(200).json({ success: true, data });
   };
 
-  public static getIncidentsDashboard = (_req: Request, res: Response): void => {
-    // TODO: calcular el panel de novedades.
-    res.status(501).json({
-      success: false,
-      message: 'El panel de novedades todavía no está implementado.'
-    });
+  public static getIncidentsDashboard = async (_req: Request, res: Response): Promise<void> => {
+    const data = await dashboardService.getIncidentsDashboard();
+    res.status(200).json({ success: true, data });
   };
 }

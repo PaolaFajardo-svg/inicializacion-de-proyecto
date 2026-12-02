@@ -8,6 +8,7 @@ import { RoomService } from './services/enviorment.service';
 import { EquipmentService } from './services/equipment.service';
 import { LoanService } from './services/loan.service';
 import { IncidentService } from './services/incident.service';
+import { DashboardService } from './services/dashboard.service';
 
 // Los repositorios se crean una sola vez y se comparten entre servicios.
 const userRepository = new InMemoryUserRepository();
@@ -24,4 +25,11 @@ export const incidentService = new IncidentService(
   incidentRepository,
   equipmentRepository,
   userRepository
+);
+export const dashboardService = new DashboardService(
+  userRepository,
+  roomRepository,
+  equipmentRepository,
+  loanRepository,
+  incidentRepository
 );
