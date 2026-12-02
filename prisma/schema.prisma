@@ -8,15 +8,15 @@ datasource db {
 }
 
 model User {
-  id               String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  email            String     @unique @db.VarChar(255)
-  nombre           String     @db.VarChar(150)
-  rol              String     @db.VarChar(20)
-  activo           Boolean    @default(true)
-  createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
-  instructorLoans  Loan[]     @relation("LoanInstructor")
-  guardLoans       Loan[]     @relation("LoanGuard")
-  incidents        Incident[] @relation("IncidentReporter")
+  id                String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email             String     @unique @db.VarChar(255)
+  nombre            String     @db.VarChar(150)
+  rol               String     @db.VarChar(20)
+  activo            Boolean    @default(true)
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  instructorLoans   Loan[]     @relation("LoanInstructor")
+  guardLoans        Loan[]     @relation("LoanGuard")
+  incidents         Incident[] @relation("IncidentReporter")
   resolvedIncidents Incident[] @relation("IncidentResolver")
 
   @@map("users")
