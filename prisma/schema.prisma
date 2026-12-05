@@ -18,6 +18,7 @@ model User {
   guardLoans        Loan[]     @relation("LoanGuard")
   incidents         Incident[] @relation("IncidentReporter")
   resolvedIncidents Incident[] @relation("IncidentResolver")
+  passwordHash String? @map("password_hash") @db.VarChar(255)
 
   @@map("users")
 }

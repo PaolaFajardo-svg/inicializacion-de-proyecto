@@ -1,7 +1,7 @@
 import type { PrismaClient, User as UserRow } from '@prisma/client';
 import { ICreateUserDTO, IUpdateUserDTO, USER_ROLES } from '../dtos/user.dto';
 import { asCatalogValue, isRecordNotFound, rethrowWriteError } from '../db/prisma-errors';
-import { User, UserFilters, UserRepository } from './user.repository';
+import { User, UserWithPassword, UserFilters, UserRepository} from './user.repository';
 
 const toUser = (row: UserRow): User => ({
   id: row.id,
@@ -56,5 +56,9 @@ export class PrismaUserRepository implements UserRepository {
       }
       return rethrowWriteError(error, { unique: UNIQUE_EMAIL });
     }
+  }
+  public async findWithPasswordByEmail(email: string): Promise<UserWithPassword | null> {
+    const row = await this.db.user.findUnique({ where: { email } });
+    return row ? { ...toUser(row), passwordHash: row.passwordHash } : null;
   }
 }
